@@ -1,0 +1,89 @@
+# ============================================================================
+# SECOND ADVENTURE FILE: Outpost Theta-9 (world_outpost.txt)
+# Demonstrates: Sequential Prerequisite (REQ_TRIGGER) + Remote Room Unlock
+# ============================================================================
+
+[GAME]
+WIN_ROOM: 4
+WIN_MSG: Main life-support and communications are back online! Outpost Theta-9 is saved!
+
+[ROOM]
+ID: 1
+TITLE: Docking Bay Alpha
+DESC: Emergency red strobes pulse across scarred metal deck plates. An airlock leads NORTH to the Command Deck, and a maintenance hatch leads EAST to the Generator Room.
+NORTH: 2
+EAST: 3
+
+[ROOM]
+ID: 2
+TITLE: Command Deck
+DESC: Shattered viewports look out onto a ringed gas giant. A heavy blast door blocks the passage WEST to the Comm Array. The airlock leads SOUTH.
+SOUTH: 1
+
+[ROOM]
+ID: 3
+TITLE: Generator Room
+DESC: Massive fusion turbines stand silent in the dark. Docking Bay Alpha lies WEST.
+WEST: 1
+DARK: 1
+
+[ROOM]
+ID: 4
+TITLE: Comm Array
+DESC: Banks of holo-transmitters hum with restored power! You can signal for extraction. Command Deck is EAST.
+EAST: 2
+
+# --- ITEMS, TOOLS & MULTI-STEP PUZZLES ---
+
+[ITEM]
+ID: 1
+NAME: plasma torch
+NOUN: TORCH
+ADJ: PLASMA
+DESC: A compact industrial plasma torch with an adjustable high-lumen work beam.
+LOC: 1
+TAKE: 1
+LIGHT: 1
+LIT: 0
+POINTS: 15
+
+[ITEM]
+ID: 2
+NAME: security keycard
+NOUN: KEYCARD
+ADJ: SECURITY
+DESC: A magnetic officer's keycard found clipped to a fallen console.
+LOC: 2
+TAKE: 1
+POINTS: 15
+
+# Step 1: Must restore power in Room 3 first!
+[ITEM]
+ID: 3
+NAME: auxiliary breaker
+NOUN: BREAKER
+ADJ: AUXILIARY
+DESC: A heavy-duty power relay switch with a keycard override slot.
+LOC: 3
+TAKE: 0
+TRIGGER_ITEM: 2
+TRIGGER_MSG: You swipe the security keycard! Power surges back into the Command Deck systems!
+CONSUME: 1
+POINTS: 35
+
+# Step 2: Requires Step 1 (REQ_TRIGGER: 3) + Plasma Torch (TRIGGER_ITEM: 1)
+[ITEM]
+ID: 4
+NAME: blast door
+NOUN: DOOR
+ADJ: BLAST
+DESC: A reinforced titanium blast door blocking the western passage to the Comm Array.
+LOC: 2
+TAKE: 0
+REQ_TRIGGER: 3
+LOCKED_MSG: The blast door's control panel is dead—you need to restore station power in the Generator Room first!
+TRIGGER_ITEM: 1
+TRIGGER_MSG: With power restored and the jammed bolts sliced away by your plasma torch, the blast door slides open WEST!
+UNLOCK_DIR: W
+UNLOCK_ROOM: 4
+POINTS: 35
