@@ -1,0 +1,63 @@
+# ============================================================================
+# SAMPLE ADVENTURE WORLD FILE (world.txt)
+# Lines starting with # are comments. Blank lines are ignored.
+# ============================================================================
+
+[ROOM]
+ID: 1
+TITLE: Dusty Entrance Hall
+DESC: A dimly lit foyer with cracked marble tiles and cobwebs clinging to the chandelier. A heavy oak door leads NORTH into an old study, and an archway leads EAST to a conservatory.
+NORTH: 2
+EAST: 3
+
+[ROOM]
+ID: 2
+TITLE: Abandoned Study
+DESC: Towering bookshelves packed with rotting leather volumes line the walls. A narrow passage leads SOUTH back to the entrance hall.
+SOUTH: 1
+
+[ROOM]
+ID: 3
+TITLE: Overgrown Conservatory
+DESC: Shattered glass panes let moonlight spill across tangled vines. The entrance hall lies WEST.
+WEST: 1
+
+[ITEM]
+ID: 1
+NAME: small brass key
+NOUN: KEY
+ADJ: BRASS
+DESC: A tarnished brass key with intricate, delicate teeth.
+LOC: 1
+TAKE: 1
+
+[ITEM]
+ID: 2
+NAME: heavy iron key
+NOUN: KEY
+ADJ: IRON
+DESC: A cold, heavy iron key pitted with age and rust.
+LOC: 1
+TAKE: 1
+
+[ITEM]
+ID: 3
+NAME: wooden chest
+NOUN: CHEST
+ADJ: WOODEN
+DESC: A sturdy oak chest reinforced with tarnished brass bands and a heavy lock.
+LOC: 2
+TAKE: 0
+CONTAINER: 1
+OPEN: 0
+LOCKED: 1
+KEYID: 1
+
+[ITEM]
+ID: 4
+NAME: silver trowel
+NOUN: TROWEL
+ADJ: SILVER
+DESC: A small gardening trowel engraved with botanical symbols.
+LOC: 3
+TAKE: 1
