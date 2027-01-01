@@ -1,0 +1,6 @@
+# ============================================================================
+# ADVENTURE GAME CATALOG (games.txt)
+# Format: filename.txt | Display Title | Short Tagline
+# ============================================================================
+world_estate.txt | The Lost Estate | Explore a haunted manor, solve the caretaker's riddle, and find the vault.
+world_outpost.txt | Outpost Theta-9 | Restore power to a dark orbital relay station before oxygen runs low.
