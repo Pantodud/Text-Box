@@ -1,0 +1,145 @@
+# ============================================================================
+# EXPANDED ADVENTURE WORLD FILE (world.txt)
+# Supports: [GAME] settings, Rooms, Dark Rooms, Containers, Lights,
+#           Puzzle Triggers, Consumables, NPC Gifts, Scoring & Win Conditions
+# ============================================================================
+
+[GAME]
+WIN_ROOM: 5
+WIN_MSG: Congratulations! Stepping into the glittering Hidden Treasure Vault, you claim the lost riches of the estate!
+
+[ROOM]
+ID: 1
+TITLE: Dusty Entrance Hall
+DESC: A dimly lit foyer with cracked marble tiles. A heavy oak door leads NORTH to a study, an archway leads EAST to a conservatory, and dark stone stairs descend WEST into a cellar.
+NORTH: 2
+EAST: 3
+WEST: 4
+
+[ROOM]
+ID: 2
+TITLE: Abandoned Study
+DESC: Towering bookshelves line the walls. A narrow passage leads SOUTH back to the entrance hall.
+SOUTH: 1
+
+[ROOM]
+ID: 3
+TITLE: Overgrown Conservatory
+DESC: Shattered glass panes let moonlight spill across tangled vines. An old caretaker sits on a stone bench. The entrance hall lies WEST.
+WEST: 1
+
+[ROOM]
+ID: 4
+TITLE: Stone Cellar
+DESC: Damp stone walls surround an ancient iron grate set into the floor. Stairs lead EAST back up to the hall.
+EAST: 1
+DARK: 1
+
+[ROOM]
+ID: 5
+TITLE: Hidden Treasure Vault
+DESC: Gold coins and ancient relics glitter in the lamplight! Passage leads NORTH to the cellar.
+NORTH: 4
+
+# --- ITEMS, TREASURES, CONSUMABLES, TRIGGERS & NPCs ---
+
+[ITEM]
+ID: 1
+NAME: small brass key
+NOUN: KEY
+ADJ: BRASS
+DESC: A tarnished brass key with intricate teeth.
+LOC: 1
+TAKE: 1
+POINTS: 10
+
+[ITEM]
+ID: 2
+NAME: brass oil lamp
+NOUN: LAMP
+ADJ: BRASS
+DESC: A sturdy miner's oil lamp. It looks ready to be lit.
+LOC: 1
+TAKE: 1
+LIGHT: 1
+LIT: 0
+POINTS: 10
+
+[ITEM]
+ID: 3
+NAME: wooden chest
+NOUN: CHEST
+ADJ: WOODEN
+DESC: A sturdy oak chest reinforced with tarnished brass bands.
+LOC: 2
+TAKE: 0
+CONTAINER: 1
+OPEN: 0
+LOCKED: 1
+KEYID: 1
+OPEN_MSG: You lift the heavy lid of the wooden chest!
+
+# Item 4 starts INSIDE Item 3 (LOC: -3) and awards 30 points when taken
+[ITEM]
+ID: 4
+NAME: glowing ruby
+NOUN: RUBY
+ADJ: GLOWING
+DESC: A fist-sized crimson gem pulsing with warm inner light.
+LOC: -3
+TAKE: 1
+POINTS: 30
+
+# NPC in Room 3 who awards 20 points when given the silver trowel
+[ITEM]
+ID: 5
+NAME: old caretaker
+NOUN: CARETAKER
+ADJ: OLD
+DESC: A frail man wearing a moss-stained coat, leaning on a gnarled cane.
+LOC: 3
+TAKE: 0
+NPC: 1
+TALK: "I misplaced my silver trowel somewhere in the conservatory. If you find it and GIVE TROWEL TO CARETAKER, I will trade you something useful!"
+TRIGGER_ITEM: 7
+TRIGGER_MSG: The caretaker smiles warmly and takes the silver trowel. "Thank you! Take this honey biscuit—and remember, use a glowing ruby on the cellar grate!"
+CONSUME: 1
+REVEAL_ITEM: 8
+POINTS: 20
+AFTER_TALK: "Thank you again for returning my silver trowel! Have you checked the cellar grate yet?"
+
+# Puzzle target in Room 4 (awards 30 points and opens the winning vault!)
+[ITEM]
+ID: 6
+NAME: iron grate
+NOUN: GRATE
+ADJ: IRON
+DESC: A heavy iron grate sealed shut with a ruby-shaped socket in the center.
+LOC: 4
+TAKE: 0
+TRIGGER_ITEM: 4
+TRIGGER_MSG: You press the glowing ruby into the socket! It locks permanently into place, and a secret passage rumbles open SOUTH!
+CONSUME: 1
+UNLOCK_DIR: S
+UNLOCK_ROOM: 5
+POINTS: 30
+
+[ITEM]
+ID: 7
+NAME: silver trowel
+NOUN: TROWEL
+ADJ: SILVER
+DESC: A small gardening trowel engraved with botanical symbols, half-buried in the moss.
+LOC: 3
+TAKE: 1
+
+[ITEM]
+ID: 8
+NAME: honey biscuit
+NOUN: BISCUIT
+ADJ: HONEY
+DESC: A warm, golden biscuit wrapped in waxed paper. Smells delicious.
+LOC: -9999
+TAKE: 1
+EDIBLE: 1
+EAT_MSG: You eat the honey biscuit. It is sweet, warm, and revitalizing!
